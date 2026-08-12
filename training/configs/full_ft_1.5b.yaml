@@ -1,0 +1,15 @@
+# Full fine-tune of a small model on the same VRAM budget as the 7B LoRA runs
+# -- the "different trade-off" arm: no adapter, every parameter updates.
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+train_data: data/train/sft_pairs.jsonl
+full_finetune: true
+epochs: 3
+batch_size: 4
+grad_accum: 4
+learning_rate: 1.0e-5
+lr_scheduler: cosine
+warmup_ratio: 0.03
+max_seq_len: 3072
+gradient_checkpointing: true
+logging_steps: 20
+output_dir: adapters/full_ft_1.5b

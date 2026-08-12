@@ -1,0 +1,20 @@
+# Fast end-to-end demo run: validate the whole pipeline (data -> LoRA SFT ->
+# eval) on a small subset before committing GPU-hours to the full sweep.
+base_model: Qwen/Qwen2.5-7B-Instruct
+train_data: data/train/sft_pairs.jsonl
+max_examples: 400
+quantization: qlora_4bit
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+epochs: 1
+batch_size: 2
+grad_accum: 8
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+max_seq_len: 3072
+gradient_checkpointing: true
+logging_steps: 5
+output_dir: adapters/demo_lora_r16

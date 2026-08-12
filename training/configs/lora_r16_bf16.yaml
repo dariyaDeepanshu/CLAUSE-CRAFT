@@ -1,0 +1,22 @@
+# Isolates the quantization-only effect: same rank (16) as lora_r16.yaml but
+# full bf16 base weights instead of 4-bit NF4. Compare this run's eval numbers
+# against lora_r16.yaml (QLoRA) to get "QLoRA quality delta vs LoRA" honestly,
+# holding rank fixed. 7B bf16 weights (~14GB) fit this 20GB card, but tightly --
+# batch size is kept at 1 with heavier grad accumulation as a result.
+base_model: Qwen/Qwen2.5-7B-Instruct
+train_data: data/train/sft_pairs.jsonl
+# no `quantization` key -> full bf16 load
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+epochs: 3
+batch_size: 1
+grad_accum: 16
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+max_seq_len: 3072
+gradient_checkpointing: true
+logging_steps: 20
+output_dir: adapters/lora_r16_bf16

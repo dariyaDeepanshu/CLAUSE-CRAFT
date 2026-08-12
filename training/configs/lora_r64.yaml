@@ -1,0 +1,17 @@
+base_model: Qwen/Qwen2.5-7B-Instruct
+train_data: data/train/sft_pairs.jsonl
+quantization: qlora_4bit   # 20GB single-card budget: LoRA sweep runs in 4-bit regardless of rank
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+epochs: 3
+batch_size: 2
+grad_accum: 8
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+max_seq_len: 3072
+gradient_checkpointing: true
+logging_steps: 20
+output_dir: adapters/lora_r64
