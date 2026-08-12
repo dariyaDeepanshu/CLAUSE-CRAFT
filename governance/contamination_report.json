@@ -1,0 +1,34 @@
+{
+  "n_gram_size": 8,
+  "jaccard_flag_threshold": 0.3,
+  "n_title_collisions": 0,
+  "n_flagged_near_duplicates": 5,
+  "n_gold_docs": 102,
+  "flagged": [
+    {
+      "gold": "ORBSATCORP_08_17_2007-EX-7.3-STRATEGIC ALLIANCE AGREEMENT",
+      "train": "MANAKOASERVICESCORP_11_21_2007-EX-7.5-STRATEGIC ALLIANCE AGREEMENT",
+      "jaccard": 0.33517786561264823
+    },
+    {
+      "gold": "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+      "train": "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+      "jaccard": 0.5052536775743021
+    },
+    {
+      "gold": "PalmerSquareCapitalBdcInc_20200116_10-12GA_EX-10.6_11949289_EX-10.6_Trademark License Agreement",
+      "train": "NmfSlfIInc_20200115_10-12GA_EX-10.5_11946987_EX-10.5_Trademark License Agreement",
+      "jaccard": 0.32342704149933066
+    },
+    {
+      "gold": "ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
+      "train": "ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectual Property Agreement",
+      "jaccard": 0.7902305159165752
+    },
+    {
+      "gold": "SANDRIDGEENERGYINC_08_06_2009-EX-10.6-OPERATIONS AND MAINTENANCE AGREEMENT",
+      "train": "VERTEXENERGYINC_08_14_2014-EX-10.24-OPERATION AND MAINTENANCE AGREEMENT",
+      "jaccard": 0.3473866589662143
+    }
+  ]
+}
