@@ -1,0 +1,22 @@
+.env
+*.bin
+*.safetensors
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Downloaded/cached model weights (re-fetched via publish_to_hf.py / model-path args)
+hf_cache/
+
+# Training internals - large, not needed for reproducibility (configs + scripts are)
+*.pt
+*.pth
+checkpoint-*/
+
+# Raw/derived CUAD data - regenerated via data/prepare_cuad.py and data/build_instructions.py
+data/raw/
+data/train/train_docs.json
+data/train/sft_pairs.jsonl
